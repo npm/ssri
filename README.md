@@ -207,9 +207,7 @@ const data = fs.readFileSync('data.txt')
 // integrity.txt contains 'sha1-X1UT+IIv2+UUWvM7ZNjZcNz5XG4='
 // because we were young, and didn't realize sha1 would not last
 const expectedIntegrity = ssri.parse(fs.readFileSync('integrity.txt', 'utf8'))
-const match = ssri.checkData(data, expectedIntegrity, {
-  algorithms: ['sha512', 'sha1']
-})
+const match = ssri.checkData(data, expectedIntegrity)
 if (!match) {
   throw new Error('data corrupted or something!')
 }
